@@ -12,9 +12,9 @@
     "test:worker": "node --test scripts/worker-contract.test.mjs"
   },
   "dependencies": {
-    "@takazudo/zfb": "8.0.0",
-    "@takazudo/zfb-adapter-cloudflare": "8.0.0",
-    "@takazudo/zfb-runtime": "8.0.0"
+    "@takazudo/zfb": "8.1.4",
+    "@takazudo/zfb-adapter-cloudflare": "8.1.4",
+    "@takazudo/zfb-runtime": "8.1.4"
   },
   "devDependencies": {
     "typescript": "^5.9.0",
