@@ -39,7 +39,7 @@
 
 // argv[2] is what makes the skip/fail matrix testable by hand against known-bad
 // endpoints (an expired cert, a hostname that does not resolve, …).
-const BASE_URL = (process.argv[2] ?? process.env.SMOKE_BASE_URL ?? "https://zfb-example-workers-cache.takazudomodular.com").replace(/\/+$/, "");
+const BASE_URL = (process.argv[2] ?? process.env.SMOKE_BASE_URL ?? "https://zfb-example-workers-cache.zudolab.dev").replace(/\/+$/, "");
 
 const REQUIRE_LIVE = /^(1|true)$/i.test((process.env.SMOKE_REQUIRE_LIVE ?? "").trim());
 
@@ -76,7 +76,7 @@ const ROUTE_CONTRACT = [
 
 // Set it and the run fails unless every tagged route was actually asserted.
 // Without it, pointing the run at ANY edge-fronted target — production, a
-// workers.dev URL, a version-preview URL, a tunnel, `wrangler dev --remote` —
+// workers.dev URL, a version-preview URL, a tunnel, `cf dev --remote` —
 // silently degrades to zero coverage, which is the same "green CI proves nothing"
 // failure this check exists to remove.
 const ASSERT_CACHE_TAG = /^(1|true)$/i.test((process.env.SMOKE_ASSERT_CACHE_TAG ?? "").trim());
@@ -391,11 +391,11 @@ async function checkRoute(contract) {
  * the two concerns stay separate.
  */
 async function observeCacheBehavior(rootResponse) {
-  // Off-edge there is no Cache API at all (wrangler dev does not simulate it), so
+  // Off-edge there is no Cache API at all (cf dev does not simulate it), so
   // this would spend four requests to conclude "no HIT" every single time — a
   // guaranteed-misleading notice on the local-preview run.
   if (!servedByEdge(rootResponse)) {
-    notes.push("Cache HIT/MISS not observed — this target is not behind the Cloudflare edge, and wrangler does not simulate the Cache API. The header contract asserted above is what this run gates on.");
+    notes.push("Cache HIT/MISS not observed — this target is not behind the Cloudflare edge, and the local runtime does not simulate the Cache API. The header contract asserted above is what this run gates on.");
     return;
   }
 

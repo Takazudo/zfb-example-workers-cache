@@ -5,7 +5,7 @@ output/
 worker/
 .zfb/
 .zfb-build/
-.wrangler/
+.cloudflare/
 .dev.vars
 # captured `pnpm preview` output from the CI header-contract step
 preview.log
