@@ -22,8 +22,9 @@ pnpm build
 pnpm preview
 ```
 
-`pnpm install` and the `zfb` commands need Node.js 24 or newer. `@takazudo/zfb`
-8 declares `engines.node` `>=24`.
+`pnpm install` and the `zfb` commands need Node.js 26.15.0 and pnpm 12.29.0.
+`.nvmrc` and CI pin Node.js 26.15.0. `package.json` sets `engines.node` to
+`>=26.15.0` and `packageManager` to `pnpm@12.29.0`.
 
 `pnpm dev` is useful for page-authoring feedback. `pnpm preview` runs the built
 Worker through cf, but current local cf dev does not simulate
