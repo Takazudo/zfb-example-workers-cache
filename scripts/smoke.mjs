@@ -415,7 +415,7 @@ async function observeCacheBehavior(rootResponse) {
     }
     statuses.push(response.headers.get("cf-cache-status") ?? "(none)");
     const body = await response.text();
-    const stamp = body.match(/<strong>(\d{4}-\d{2}-\d{2}T[\d:.]+Z)<\/strong>/);
+    const stamp = body.match(/<strong(?:\s[^>]*)?>(\d{4}-\d{2}-\d{2}T[\d:.]+Z)<\/strong>/);
     if (stamp) renderedAt.push(stamp[1]);
     if (statuses.at(-1) === "HIT") break;
     await new Promise((resolve) => setTimeout(resolve, 1_000));

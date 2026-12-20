@@ -17,7 +17,6 @@
     "jsxImportSource": "@takazudo/zfb/zudo-react",
     "allowSyntheticDefaultImports": true,
     "verbatimModuleSyntax": false,
-    "baseUrl": ".",
     "paths": {
       "@/components/*": ["./components/*"],
       "@/lib/*": ["./lib/*"]

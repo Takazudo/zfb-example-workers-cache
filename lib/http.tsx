@@ -1,5 +1,5 @@
 import type { Child } from "@takazudo/zfb/zudo-react";
-import { renderToString } from "@takazudo/zfb/zudo-react/server";
+import { htmlPage } from "@takazudo/zfb-runtime/server";
 
 import { RecipeDocument } from "../components/recipe-page";
 
@@ -40,7 +40,7 @@ export function htmlResponse({
   vary,
   status = 200,
   children,
-}: HtmlResponseOptions): Response {
+}: HtmlResponseOptions) {
   const headers = new Headers({
     "content-type": "text/html; charset=utf-8",
     "cache-control": cacheControl,
@@ -49,7 +49,7 @@ export function htmlResponse({
   if (cacheTag) headers.set("cache-tag", cacheTag);
   if (vary) headers.set("vary", vary);
 
-  const html = renderToString(
+  return htmlPage(
     <RecipeDocument
       title={title}
       eyebrow={eyebrow}
@@ -65,12 +65,8 @@ export function htmlResponse({
     >
       {children}
     </RecipeDocument>,
+    { status, headers },
   );
-
-  return new Response(`<!doctype html>${html}`, {
-    status,
-    headers,
-  });
 }
 
 export function jsonResponse(body: unknown, init: JsonInit = {}): Response {

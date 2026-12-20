@@ -37,11 +37,17 @@ export default function OverviewPage() {
             with <code>X-Purge-Token</code>. The route uses <code>ctx.cache.purge()</code> with the{" "}
             <code>products</code> tag.
           </Note>
-          <div class="actions">
-            <a class="button" href="/products">
+          <div class="mt-4.5 flex flex-wrap gap-2.5">
+            <a
+              class="inline-flex min-h-10 items-center rounded-card border border-brand bg-brand px-3.5 font-strong text-panel no-underline"
+              href="/products"
+            >
               Open products
             </a>
-            <a class="button secondary" href="/catalog">
+            <a
+              class="inline-flex min-h-10 items-center rounded-card border border-line bg-panel px-3.5 font-strong text-ink no-underline"
+              href="/catalog"
+            >
               Open catalog
             </a>
           </div>
