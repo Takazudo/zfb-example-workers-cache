@@ -4,14 +4,14 @@ An SSR recipe for Cloudflare Workers Cache with zfb. The pages return explicit
 HTTP cache headers, tag cached responses with `Cache-Tag`, and expose a small
 token-protected purge route.
 
-Built on zfb 9 (`@takazudo/zfb` 9.0.3). Every route is `prerender = false` and
-returns its own `Response`: `lib/http.tsx` renders the page JSX with the named
-`renderToString` from `@takazudo/zfb/zudo-react/server` (zfb's owned JSX runtime —
-`jsxImportSource` is `@takazudo/zfb/zudo-react`, and markup uses HTML attribute
-spellings such as `class` and `charset`), prepends `<!doctype html>`, and sets the
-cache headers itself. Styling is one trusted inline `<style>` in
-`components/recipe-page.tsx`, so `zfb.config.ts` sets `wind: false` and no
-stylesheet is built. The recipe ships no client JavaScript.
+Built on zfb 10 (`@takazudo/zfb` 10.0.1). Every route is `prerender = false`.
+HTML pages return `htmlPage(...)` from `@takazudo/zfb-runtime/server` so the
+router can stamp cache headers and inject the hashed stylesheet. Markup is
+zudo-react JSX (`jsxImportSource` is `@takazudo/zfb/zudo-react`, with HTML
+attribute spellings such as `class` and `charset`). Styling is zudo-wind:
+`zfb.config.ts` declares the project tokens, and the pages use utility classes.
+`POST /api/purge` still returns JSON as a `Response`. The recipe ships no client
+JavaScript.
 
 ## Local run
 
@@ -22,9 +22,9 @@ pnpm build
 pnpm preview
 ```
 
-`pnpm install` and the `zfb` commands need Node.js 26.15.0 and pnpm 12.29.0.
-`.nvmrc` and CI pin Node.js 26.15.0. `package.json` sets `engines.node` to
-`>=26.15.0` and `packageManager` to `pnpm@12.29.0`.
+`pnpm install` and the `zfb` commands need Node.js 26.13.1 and pnpm 12.26.0.
+`mise.toml` and CI pin those versions. `package.json` sets `engines.node` to
+`>=26.13.1` and `packageManager` to `pnpm@12.26.0`.
 
 `pnpm dev` is useful for page-authoring feedback. `pnpm preview` runs the built
 Worker through cf, but current local cf dev does not simulate

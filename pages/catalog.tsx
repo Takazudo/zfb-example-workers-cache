@@ -47,20 +47,20 @@ export default async function CatalogPage() {
         </Panel>
 
         <Panel title="Market prices">
-          <table>
+          <table class="w-full border-collapse text-[0.94rem]">
             <thead>
               <tr>
-                <th>Item</th>
-                <th>Market price</th>
-                <th>Inventory</th>
+                <th class="border-b border-line px-3 py-3 text-left text-eyebrow font-strong uppercase text-muted">Item</th>
+                <th class="border-b border-line px-3 py-3 text-left text-eyebrow font-strong uppercase text-muted">Market price</th>
+                <th class="border-b border-line px-3 py-3 text-left text-eyebrow font-strong uppercase text-muted">Inventory</th>
               </tr>
             </thead>
             <tbody>
               {products.map((product) => (
                 <tr key={product.id}>
-                  <td>{product.name}</td>
-                  <td>{formatMarketPrice(product, market)}</td>
-                  <td>{product.inventory}</td>
+                  <td class="border-b border-line px-3 py-3">{product.name}</td>
+                  <td class="border-b border-line px-3 py-3">{formatMarketPrice(product, market)}</td>
+                  <td class="border-b border-line px-3 py-3">{product.inventory}</td>
                 </tr>
               ))}
             </tbody>

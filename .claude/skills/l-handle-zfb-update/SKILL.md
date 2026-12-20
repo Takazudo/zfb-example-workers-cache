@@ -18,11 +18,13 @@ responses with `Cache-Tag`, and expose a token-protected purge route that calls
 `ctx.cache.purge()`. It enables `[cache]` in `wrangler.toml` and uses a
 `PURGE_TOKEN` secret.
 
-Current floor: **zfb 8.1.4**. Pages are zudo-react JSX (`jsxImportSource:
-"@takazudo/zfb/zudo-react"`, HTML attribute spellings) rendered by the named
-`renderToString` from `@takazudo/zfb/zudo-react/server` in `lib/http.tsx`;
-styling is one inline `<style rawHtml>`, and the config is `wind: false`. There
-are no islands, no client JS, and no Preact or Tailwind anywhere.
+Current floor: **zfb 10.0.1**. Pages are zudo-react JSX (`jsxImportSource:
+"@takazudo/zfb/zudo-react"`, HTML attribute spellings). HTML routes return
+`htmlPage(...)` from `@takazudo/zfb-runtime/server` so cache headers stay
+explicit and the router injects the hashed zudo-wind stylesheet. Styling is
+zudo-wind with project tokens in `zfb.config.ts`. `POST /api/purge` returns
+JSON as a `Response`. There are no islands, no client JS, and no Preact or
+Tailwind anywhere.
 
 Bump every `@takazudo/*` package this repo depends on to the latest stable
 release (kept in lockstep on one version), review what changed upstream, and
@@ -87,9 +89,9 @@ Flag anything that touches a surface this example uses:
 
 | Upstream surface | Where this project uses it |
 | --- | --- |
-| `defineConfig` schema | `zfb.config.ts` — `wind: false` + adapter |
-| zudo-react JSX runtime + types (`Child`, `rawHtml`, attribute spellings) | `components/recipe-page.tsx`, `tsconfig.json` (`jsxImportSource`) |
-| Server renderer (`@takazudo/zfb/zudo-react/server` `renderToString`) | `lib/http.tsx` — doctype prefix + headers are added here |
+| `defineConfig` schema | `zfb.config.ts` — zudo-wind tokens + adapter |
+| zudo-react JSX runtime + types (`Child`, attribute spellings) | `components/recipe-page.tsx`, `tsconfig.json` (`jsxImportSource`) |
+| `htmlPage` (`@takazudo/zfb-runtime/server`) | `lib/http.tsx` — HTML status/headers; router adds doctype and stylesheet |
 | Cloudflare adapter + `ctx` (`ctx.cache.purge()`, `getCloudflareContext()`) | `pages/api/purge.tsx`, `pages/catalog.tsx` |
 | SSR route contract (`export const prerender = false`) | `pages/products.tsx`, `pages/catalog.tsx`, `pages/api/purge.tsx` |
 | Page components / data | `components/recipe-page.tsx`, `lib/product-data.ts` |

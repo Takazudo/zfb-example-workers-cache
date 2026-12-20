@@ -29,22 +29,22 @@ export default async function ProductsPage() {
         </Panel>
 
         <Panel title="Products">
-          <table>
+          <table class="w-full border-collapse text-[0.94rem]">
             <thead>
               <tr>
-                <th>Item</th>
-                <th>Group</th>
-                <th>Price</th>
-                <th>Inventory</th>
+                <th class="border-b border-line px-3 py-3 text-left text-eyebrow font-strong uppercase text-muted">Item</th>
+                <th class="border-b border-line px-3 py-3 text-left text-eyebrow font-strong uppercase text-muted">Group</th>
+                <th class="border-b border-line px-3 py-3 text-left text-eyebrow font-strong uppercase text-muted">Price</th>
+                <th class="border-b border-line px-3 py-3 text-left text-eyebrow font-strong uppercase text-muted">Inventory</th>
               </tr>
             </thead>
             <tbody>
               {products.map((product) => (
                 <tr key={product.id}>
-                  <td>{product.name}</td>
-                  <td>{product.group}</td>
-                  <td>${product.priceUsd.toFixed(2)}</td>
-                  <td>{product.inventory}</td>
+                  <td class="border-b border-line px-3 py-3">{product.name}</td>
+                  <td class="border-b border-line px-3 py-3">{product.group}</td>
+                  <td class="border-b border-line px-3 py-3">${product.priceUsd.toFixed(2)}</td>
+                  <td class="border-b border-line px-3 py-3">{product.inventory}</td>
                 </tr>
               ))}
             </tbody>
