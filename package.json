@@ -14,9 +14,9 @@
     "check:worker": "cf deploy --prebuilt --mode production --dry-run"
   },
   "dependencies": {
-    "@takazudo/zfb": "10.0.1",
-    "@takazudo/zfb-adapter-cloudflare": "10.0.1",
-    "@takazudo/zfb-runtime": "10.0.1"
+    "@takazudo/zfb": "10.1.0",
+    "@takazudo/zfb-adapter-cloudflare": "10.1.0",
+    "@takazudo/zfb-runtime": "10.1.0"
   },
   "devDependencies": {
     "cf": "1.2.0",
