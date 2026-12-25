@@ -42,7 +42,7 @@ export default async function PurgeRoute() {
       {
         ok: false,
         error: "missing_purge_token",
-        detail: "Set PURGE_TOKEN with wrangler secret put.",
+        detail: "Set PURGE_TOKEN as a Worker secret (cf workers secrets update PURGE_TOKEN).",
       },
       { status: 503 },
     );

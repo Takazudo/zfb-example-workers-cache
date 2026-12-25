@@ -15,10 +15,10 @@ argument-hint: "[target-version, e.g. 2.3.0 — omit to use latest stable]"
 
 This is an SSR Workers Cache recipe: pages set explicit HTTP cache headers, tag
 responses with `Cache-Tag`, and expose a token-protected purge route that calls
-`ctx.cache.purge()`. It enables `[cache]` in `wrangler.toml` and uses a
+`ctx.cache.purge()`. It enables `worker.cache` in `cloudflare.config.ts` and uses a
 `PURGE_TOKEN` secret.
 
-Current floor: **zfb 10.0.1**. Pages are zudo-react JSX (`jsxImportSource:
+Current floor: **zfb 10.1.0**. Pages are zudo-react JSX (`jsxImportSource:
 "@takazudo/zfb/zudo-react"`, HTML attribute spellings). HTML routes return
 `htmlPage(...)` from `@takazudo/zfb-runtime/server` so cache headers stay
 explicit and the router injects the hashed zudo-wind stylesheet. Styling is
@@ -95,7 +95,7 @@ Flag anything that touches a surface this example uses:
 | Cloudflare adapter + `ctx` (`ctx.cache.purge()`, `getCloudflareContext()`) | `pages/api/purge.tsx`, `pages/catalog.tsx` |
 | SSR route contract (`export const prerender = false`) | `pages/products.tsx`, `pages/catalog.tsx`, `pages/api/purge.tsx` |
 | Page components / data | `components/recipe-page.tsx`, `lib/product-data.ts` |
-| CLI (`zfb dev/build/preview/check`) | `package.json` scripts, `wrangler.toml` |
+| CLI (`zfb dev/build/preview/check`) | `package.json` scripts, `cloudflare.config.ts` |
 
 **Major version bump (e.g. 3.x → 4.x) = migration, not a two-line edit.** Read
 the upstream migration guide for that major, audit every surface in the table,
@@ -127,7 +127,7 @@ behavior changed. If nothing was flagged, skip.
 `getCloudflareContext<Env, CacheAwareExecutionContext>()`, with a local interface
 extending `CloudflareExecutionContext` and optional `cache`. This replaces the
 pre-3.1.0 cast (Takazudo/zudo-front-builder#3387). Keep the runtime `if (!cache)`
-501 branch: the generic does not add or detect bindings, and local Wrangler has
+501 branch: the generic does not add or detect bindings, and the local preview has
 no `ctx.cache`.
 
 ## Step 5 — Verify
@@ -145,7 +145,7 @@ port (never the default smoke target — that is the live domain):
 P=$(python3 -c 'import socket;s=socket.socket();s.bind(("127.0.0.1",0));print(s.getsockname()[1])')
 pnpm exec zfb preview --port $P --host 127.0.0.1 &
 SMOKE_BASE_URL=http://127.0.0.1:$P SMOKE_ASSERT_CACHE_TAG=1 SMOKE_REQUIRE_LIVE=1 pnpm smoke
-# stop it by port: the wrangler/workerd children survive killing zfb alone
+# stop it by port: the workerd children survive killing zfb alone
 pkill -f "dev --port $P"; pkill -f "127.0.0.1:$P"
 ```
 
@@ -160,7 +160,7 @@ because local has no `ctx.cache`) with a throwaway `.dev.vars` you delete
 afterwards; and confirm `pnpm why preact` is empty. Never purge or smoke-test
 production by hand.
 
-Local Wrangler dev does not simulate Workers Cache (no `Cf-Cache-Status`, repeated
+The local preview does not simulate Workers Cache (no `Cf-Cache-Status`, repeated
 requests re-render), so verify caching behavior on the deployed `*.workers.dev`
 URL, per the README.
 

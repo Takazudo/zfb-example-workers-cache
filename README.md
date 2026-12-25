@@ -4,7 +4,7 @@ An SSR recipe for Cloudflare Workers Cache with zfb. The pages return explicit
 HTTP cache headers, tag cached responses with `Cache-Tag`, and expose a small
 token-protected purge route.
 
-Built on zfb 10 (`@takazudo/zfb` 10.0.1). Every route is `prerender = false`.
+Built on zfb 10 (`@takazudo/zfb` 10.1.0). Every route is `prerender = false`.
 HTML pages return `htmlPage(...)` from `@takazudo/zfb-runtime/server` so the
 router can stamp cache headers and inject the hashed stylesheet. Markup is
 zudo-react JSX (`jsxImportSource` is `@takazudo/zfb/zudo-react`, with HTML
